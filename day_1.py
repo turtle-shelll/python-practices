@@ -327,7 +327,7 @@ class Person:
     def greet(self):
         print("Hi", self.name)
 
-Person("Hardik").greet()   # Hi Hardik
+# Person("Hardik").greet()   # Hi Hardik
 
 # self isn't a keyword either; another name works, but stick with self. (import this is something else: it prints "The Zen of Python".)
 
@@ -344,18 +344,18 @@ Person("Hardik").greet()   # Hi Hardik
 a = 7
 b = 2
 
-print("a = = >", a)  # 7
-print("b = = >", b)  # 2
-print("a + b = = >", a + b)  # 9   +	Add
-print("a - b = = >", a - b)  # 5  -	Subtract
-print("a * b = = >", a * b)  # 14  *	Multiply
-print("a / b = = >", a / b)  # 3.5  /	Divide
-print("a // b = = >", a // b)  # 3  //	Floor Division
-print("a % b = = >", a % b)  # 1  %	Modulus
-print("a ** b = = >", a ** b)  # 49  **	Exponentiation
+# print("a = = >", a)  # 7
+# print("b = = >", b)  # 2
+# print("a + b = = >", a + b)  # 9   +	Add
+# print("a - b = = >", a - b)  # 5  -	Subtract
+# print("a * b = = >", a * b)  # 14  *	Multiply
+# print("a / b = = >", a / b)  # 3.5  /	Divide
+# print("a // b = = >", a // b)  # 3  //	Floor Division
+# print("a % b = = >", a % b)  # 1  %	Modulus
+# print("a ** b = = >", a ** b)  # 49  **	Exponentiation
 
 # Rounding down matters with negatives: -7 // 2 is -4, not -3.
-print("-7 // 2 = = >", -7 // 2)  # -4
+# print("-7 // 2 = = >", -7 // 2)  # -4
 
 
 # 2. Comparison (relational) operators
@@ -365,25 +365,25 @@ print("-7 // 2 = = >", -7 // 2)  # -4
 a = 7
 b = 2
 
-print("a == b = = >", a == b)  # False  ==	Equal
-print("a != b = = >", a != b)  # True  !=	Not equal
-print("a > b = = >", a > b)  # True  >	Greater
-print("a < b = = >", a < b)  # False  <	Less
-print("a >= b = = >", a >= b)  # True  >=	Greater or equal
-print("a <= b = = >", a <= b)  # False  <=	Less or equal
+# print("a == b = = >", a == b)  # False  ==	Equal
+# print("a != b = = >", a != b)  # True  !=	Not equal
+# print("a > b = = >", a > b)  # True  >	Greater
+# print("a < b = = >", a < b)  # False  <	Less
+# print("a >= b = = >", a >= b)  # True  >=	Greater or equal
+# print("a <= b = = >", a <= b)  # False  <=	Less or equal
 
 # You can chain them: 1 < a < 10 is True.
-print("1 < a < 10 = = >", 1 < a < 10)  # True
+# print("1 < a < 10 = = >", 1 < a < 10)  # True
 
 
 # 3. Logical operators
-print("a and b = = >", a and b)  # 2  and	True if both are true
-print("a or b = = >", a or b)  # 7  or	True if either is true
-print("not a = = >", not a)  # False  not	Negation
+# print("a and b = = >", a and b)  # 2  and	True if both are true
+# print("a or b = = >", a or b)  # 7  or	True if either is true
+# print("not a = = >", not a)  # False  not	Negation
 
 # and and or return one of the values, not always True or False:
-print("0 or 'guest' = = >", 0 or "guest")    # 'guest'
-print("5 and 10 = = >", 5 and 10)        # 10
+# print("0 or 'guest' = = >", 0 or "guest")    # 'guest'
+# print("5 and 10 = = >", 5 and 10)        # 10
 
 # They also stop early: in False and something, something never runs.
 
@@ -406,4 +406,170 @@ print("5 and 10 = = >", 5 and 10)        # 10
 # x >>= 2	x = x >> 2
 # x <<= 2	x = x << 2
 
+# There is also := (the "walrus"), which assigns inside an expression: if (n := len("hello")) > 3: print(n).
 
+
+# Python has no ++ or --; use 
+x += 1
+
+# Other operators
+# Identity: is, is not check whether two names point to the same object.
+# Membership: in, not in, as in "a" in "cat" → True.
+# Bitwise: &, |, ^, ~, <<, >> work on binary digits. You can leave these for later.
+
+
+# Practice
+# Guess the output before running it:
+
+x = 10 # 10
+x += 5 # 15
+x //= 4 # 3
+# print(x, x % 2 == 0, x > 2 and x < 5) # 3, false, true
+
+
+
+# Bitwise operators work on the binary form of whole numbers, one bit (0 or 1) at a time.
+
+# print(bin(5))   # '0b101'
+# print(bin(3))   # '0b11'
+
+
+
+
+# The six operators
+# With a = 5 (0101) and b = 3 (0011):
+
+a = 5 # 0101
+b = 6 # 0110
+
+
+# & is Python’s bitwise AND operator. It compares the binary 
+# digits of the two integers, keeping a 1 only where both digits are 1:
+# 5 = 0101
+# 6 = 0110
+#     ----
+#     0100 = 4
+
+# & (AND)
+# print("a & b = = >", a & b)  # 4  &	Bitwise AND
+
+
+
+
+a = 5 # 0101
+b = 6 # 0110
+
+# | is Python’s bitwise OR operator. It compares the binary 
+# digits and gives a 1 wherever either digit is 1:
+
+# 5 = 0101
+# 6 = 0110
+#     ----
+#     0111 = 7
+
+# | (OR)
+# print("a | b = = >", a | b)  # 7  |	Bitwise OR
+
+
+
+
+
+# ^ (XOR)
+a = 5 # 0101
+b = 6 # 0110
+
+# ^ is Python’s bitwise XOR operator. It gives a 1 wherever
+#  the two binary digits are different:
+# 5 = 0101
+# 6 = 0110
+#     ----
+#     0011 = 3
+
+# print("a ^ b = = >", a ^ b)  # 3  ^	Bitwise XOR
+
+
+
+# ~ (NOT)
+a = 5 # 0101
+
+# ~ is Python’s bitwise NOT operator. It flips every bit. 
+# For integers, Python represents the result using signed, two’s-complement behavior:
+
+#  5 = ...00000101
+# ~5 = ...11111010  = -6
+# print("~ a = = >", ~a)  # -6  ~	Bitwise NOT
+
+# useful rule
+# print("~ a == -a - 1:", ~a == -a - 1)  # True
+
+
+
+
+# << (left shift)
+a = 5 # 0101
+
+# << is Python’s bitwise left-shift operator. It moves the bits to the 
+# left by the specified number of places, filling the right with zeros:
+
+# 5      = 0101
+# 5 << 1 = 1010 = 10
+# So a << 1 evaluates to 10. For this positive number, 
+# shifting left once is equivalent to multiplying by 2.
+# print("a << 1 = = >", a << 1)  # 10  <<	Bitwise left shift
+# print("a << 2 = = >", a << 2)  # 20  <<	Bitwise left shift
+# print("a << 3 = = >", a << 3)  # 40  <<	Bitwise left shift
+
+
+
+
+# >> (right shift)
+a = 9 # 1001
+
+# >> is Python’s bitwise right-shift operator. It moves the bits to the 
+# right by the specified number of places:
+# 9      = 1001
+# 9 >> 1 = 0100 = 4
+
+# print("a >> 1 = = >", a >> 1)  # 4  >>	Bitwise right shift
+# print("a >> 2 = = >", a >> 2)  # 2  >>	Bitwise right shift
+# print("a >> 3 = = >", a >> 3)  # 1  >>	Bitwise right shift
+# print("a >> 4 = = >", a >> 4)  # 0  >>	Bitwise right shift
+
+# So a >> 1 evaluates to 4. For a positive integer, shifting right once 
+# is equivalent to integer division by 2, rounding down.
+
+
+# How they behave
+# ~x is always -x - 1. Python treats negative numbers as if 
+# they had endless leading 1s (two's complement), so flipping 5 gives -6.
+
+# Shifts multiply or divide by powers of 2.
+
+# print("5 << 2  ==>", 5 << 2)    # 20   (5 * 4)
+# print("20 >> 2 ==>", 20 >> 2)   # 5    (20 // 4)
+# print("-5 >> 1 ==>", -5 >> 1)   # -3   (rounds down)
+# print("5 << -1 ==>", 5 << -1)   # ValueError: negative shift count
+
+
+
+# Integers don't overflow, so 1 << 100 works fine.
+
+# Floats and strings don't work: 5.0 & 3 raises TypeError.
+# print("5.0 & 3 ==>", 5.0 & 3)   # TypeError: unsupported operand type(s) for &: 'float' and 'int'
+
+
+
+# Some types use the same symbols:
+print("True & False ==>", True & False)          # False
+print("{1, 2} & {2, 3} ==>", {1, 2} & {2, 3})    # {2}        common items
+print("{1, 2} | {2, 3} ==>", {1, 2} | {2, 3})    # {1, 2, 3}  all items
+# why this is bihaving like this 
+#  ==>> In Python, & and | have meanings that depend on the operand types. 
+# With sets, they perform set operations rather than bitwise operations:
+# - & means intersection: items that appear in both sets.
+# - | means union: items that appear in either set. Sets keep each item only once.
+# so {1, 2} & {2, 3}  # {2}
+#    {1, 2} | {2, 3}  # {1, 2, 3}
+# The same operations can be written as {1, 2}.intersection({2, 3}) and 
+# {1, 2}.union({2, 3}). Set display order isn’t guaranteed.
+# & is not and. 5 & 3 is 1, but 5 and 3 is 3.
