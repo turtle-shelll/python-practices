@@ -829,12 +829,63 @@ myDict = {"x": 1, "y": 2, "z": 3}
 #     print("tuple item ==>>", item)
 
 
-for i in range(5):
-    if i == 2: # so this will skip iteration when i is 2 and directly jump over next iteration.
-        continue  # skip the rest of this loop iteration
-    if i == 4: # so this will break the loop when i is 4 and exit the loop entirely even skip the print statements as well.
-        break     # exit the loop entirely
-    print(i)
+# for i in range(5):
+#     if i == 2: # so this will skip iteration when i is 2 and directly jump over next iteration.
+#         continue  # skip the rest of this loop iteration
+#     if i == 4: # so this will break the loop when i is 4 and exit the loop entirely even skip the print statements as well.
+#         break     # exit the loop entirely
+#     print(i)
+
+
+# for i in range(2):
+#     if i == 2: # so this will skip iteration when i is 2 and directly jump over next iteration.
+#         continue  # skip the rest of this loop iteration
+#     print(i)
+# else:
+#     print("Loop completed without break.") # this will run because loop is not broken and it will run after the loop is completed
+
+
+# while False: # this is infinite loop because condition is always false and it will never break the loop so it will run forever unless we break the loop
+#     print("This will run forever unless we break the loop.")
+# else:
+#     print("inside else block of while loop") # this will never run because while loop is infinite loop and we are not breaking it so else block will never run
 
 
 
+# What range() does
+# range() produces a sequence of whole numbers to loop over. 
+# It doesn't build a full list; it makes each number when needed,
+# so even range(1_000_000) uses almost no memory.
+
+# range(stop)               # 0 up to stop-1
+# range(start, stop)        # start up to stop-1
+# range(start, stop, step)  # jump by step
+
+# list(range(5))          # [0, 1, 2, 3, 4]
+# list(range(2, 6))       # [2, 3, 4, 5]
+# list(range(0, 10, 3))   # [0, 3, 6, 9]
+# list(range(5, 0, -1))   # [5, 4, 3, 2, 1]  (counting down)
+
+
+# Key points
+
+# - The stop value is never included: range(5) ends at 4.
+# - Only integers work. range(2.5) raises a TypeError.
+# - The step can't be 0, and a negative step counts down.
+# - If the range is empty (range(5, 2)), the loop doesn't run.
+# - You can use len(), indexing, slicing and in on it:
+
+
+r = range(10)
+len(r)      # 10
+r[3]        # 3
+7 in r      # True
+
+
+
+fruits = ["a", "b"] # with this example what I have learned is we need something on 
+# which we can iterate over the loop,
+# we cannot use number only to iterate over the loop in python because number is not iterable 
+# but we can use list, tuple, string, dictionary etc to iterate over the loop because they are iterable.
+# for i in range(len(fruits)):      # loop by index (enumerate is usually nicer)
+#     print(i, fruits[i])
