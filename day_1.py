@@ -651,10 +651,10 @@ a = 9 # 1001
 if True:
     myRandomDo = True
     (AZAKALA := 99)
-    print("AZAKALA in = = >", AZAKALA) # 99
+    # print("AZAKALA in = = >", AZAKALA) # 99
 
-print("myRandomDo in = = >", myRandomDo) # True
-print("AZAKALA out = = >", AZAKALA)
+# print("myRandomDo in = = >", myRandomDo) # True
+# print("AZAKALA out = = >", AZAKALA)
 
 
 
@@ -711,8 +711,8 @@ item = []
 item = [1, 2, 3]
 # print("item.__len__() ==>>", item.__len__(), "items.")
 
-if item: # this works as truthy value
-    print(f"Item list has {len(item)} items.")
+# if item: # this works as truthy value
+#     print(f"Item list has {len(item)} items.")
 
 # print("3 < 5 ==>>",3 < 5) # works: numbers have ordering"
 # print('"apple" < "pear" ==>>', "apple" < "pear")   # works: strings compare lexicographically
@@ -794,5 +794,47 @@ user = {"name": "Alice", "age": 30, "city": "New York"}
 # Loops are also part of control flow. These are a preview for later.
 
 
-for i in range(3):        # repeat a set number of times
+# for i in range(3):        # repeat a set number of times
+#     print(i)
+
+n = 3
+# while n > 0:              # repeat while a condition is true
+#     # print(n)
+#     n -= 1
+
+myArr = ["a", "b", "c"]
+# for item in myArr:  # iterate over a collection or array
+    # print(item)
+
+myDict = {"x": 1, "y": 2, "z": 3}
+# for key, value in myDict.items():  # iterate over a dictionary
+    # print(f"{key}: {value}")
+
+# myDict = {"x": 1, "y": 2, "z": 3}
+# for k in myDict:  # iterate over a dictionarys keys
+#     print(f"{k}: {myDict[k]}")
+
+# myDict = {"x": 1, "y": 2, "z": 3}
+# for k in iter(myDict):  # iterate over a dictionarys keys
+#     print(f"{k}: {myDict[k]}")
+
+
+# myStr = "Hello"
+# for char in myStr:  # iterate over a string
+#     print("char ==>>", char)
+
+
+# myTuple = (1, 2, 3)
+# for item in myTuple:  # iterate over a tuple
+#     print("tuple item ==>>", item)
+
+
+for i in range(5):
+    if i == 2: # so this will skip iteration when i is 2 and directly jump over next iteration.
+        continue  # skip the rest of this loop iteration
+    if i == 4: # so this will break the loop when i is 4 and exit the loop entirely even skip the print statements as well.
+        break     # exit the loop entirely
     print(i)
+
+
+
