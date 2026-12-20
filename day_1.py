@@ -560,9 +560,9 @@ a = 9 # 1001
 
 
 # Some types use the same symbols:
-print("True & False ==>", True & False)          # False
-print("{1, 2} & {2, 3} ==>", {1, 2} & {2, 3})    # {2}        common items
-print("{1, 2} | {2, 3} ==>", {1, 2} | {2, 3})    # {1, 2, 3}  all items
+# print("True & False ==>", True & False)          # False
+# print("{1, 2} & {2, 3} ==>", {1, 2} & {2, 3})    # {2}        common items
+# print("{1, 2} | {2, 3} ==>", {1, 2} | {2, 3})    # {1, 2, 3}  all items
 # why this is bihaving like this 
 #  ==>> In Python, & and | have meanings that depend on the operand types. 
 # With sets, they perform set operations rather than bitwise operations:
@@ -573,3 +573,226 @@ print("{1, 2} | {2, 3} ==>", {1, 2} | {2, 3})    # {1, 2, 3}  all items
 # The same operations can be written as {1, 2}.intersection({2, 3}) and 
 # {1, 2}.union({2, 3}). Set display order isn’t guaranteed.
 # & is not and. 5 & 3 is 1, but 5 and 3 is 3.
+
+
+
+
+
+# n & 1            # 1 if n is odd, 0 if even
+# The first line, n & 1, checks the last bit: it’s 1 for odd numbers and
+#  0 for even numbers.
+
+
+
+
+# READ, WRITE = 1, 2
+# perm = READ | WRITE          # turn both on
+# print(bool(perm & WRITE))    # True, check one
+# perm &= ~WRITE               # turn one off
+
+# what above steps d0
+
+# This uses bit flags: each permission gets its own bit, 
+# so flags can be combined and checked efficiently.
+# READ, WRITE = 1, 2
+
+
+# In binary, READ is 01 and WRITE is 10. Because they use different bits, 
+# they can be combined with OR:
+# perm = READ | WRITE   # 01 | 10 = 11 (both permissions enabled)
+
+# To check whether WRITE is enabled, AND the permissions with the WRITE flag:
+# perm & WRITE          # 11 & 10 = 10
+# bool(perm & WRITE)    # True, because the result is nonzero
+
+# This turns off only the WRITE bit:
+# perm &= ~WRITE        # equivalent to: perm = perm & ~WRITE
+
+# Afterward, perm is 01 (READ only). ~WRITE flips the bits, 
+# and the AND preserves the other permission while clearing WRITE.
+
+
+
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+
+
+
+
+# Control Flow: if, elif, else statements. or any other thing related to this in python
+
+
+# 1. if, elif, else
+# age = int(input("Enter your age: "))
+# hardik := 24 # using walrus operator to assign value 
+# to variable age and print it at the same time
+# so is that can be available in any scope? yes it can be available in any scope 
+# because it is assigned to a variable and variable can be accessed in any scope 
+# but if we use it inside a function then it will be available only inside that 
+# function and not outside of it because it is local variable 
+# and local variable can be accessed only inside that function and not outside of it
+
+
+# if age < 13:
+#     print("child.")
+# elif age < 20:
+#     print("teen.")
+# else:
+#     print("you are now in adulthood.")
+
+
+
+# myRandomDo = True
+# if myRandomDo:
+#     print("myRandomDo is True")
+
+if True:
+    myRandomDo = True
+    (AZAKALA := 99)
+    print("AZAKALA in = = >", AZAKALA) # 99
+
+print("myRandomDo in = = >", myRandomDo) # True
+print("AZAKALA out = = >", AZAKALA)
+
+
+
+# 2. What counts as true (truthiness)
+# The condition doesn't have to be True or False.
+
+
+# Counts as False
+0, 0.0, "", [], (), {}, set(), None, False
+
+
+# Type                              How truthiness is determined
+# list, tuple, str, bytes, range    Length (__len__)
+# dict, set, frozenset              Number of items (__len__)
+# int, float, complex               Zero is false; nonzero is true
+# None                              Always false
+# Most other objects                Usually true, unless they define __bool__ or __len__, 
+#                                   True, unless they define truthiness behavior
+
+
+
+# You can check the list case directly:
+# print(hasattr(list, "__bool__"))  # False
+# print(hasattr(list, "__len__"))   # True
+
+# For your own classes, you can define the behavior with __bool__ or __len__. 
+# If both are defined, __bool__ takes precedence.
+
+# For a truth test such as if value:, Python follows this order:
+
+# - Call value.__bool__() if the type defines it. It must return True or False.
+# - Otherwise, call value.__len__(). A length of 0 is false; a nonzero length is true.
+# - If neither method is defined, the object is considered true.
+
+# if []:
+#     print("nonempty")
+# else:
+    # print("empty")  # runs
+
+
+name = ""
+
+
+
+# if not name: # this works as falsy value
+    # print("Name is empty.")
+
+
+
+item = []
+# if not item: # this works as falsy value
+    # print("Item list is empty.")
+
+item = [1, 2, 3]
+# print("item.__len__() ==>>", item.__len__(), "items.")
+
+if item: # this works as truthy value
+    print(f"Item list has {len(item)} items.")
+
+# print("3 < 5 ==>>",3 < 5) # works: numbers have ordering"
+# print('"apple" < "pear" ==>>', "apple" < "pear")   # works: strings compare lexicographically
+# print("[1, 2] < [1, 3] ==>>", [1, 2] < [1, 3])    # works: lists compare lexicographically
+# # print("3 < 'apple' ==>>", 3 < "apple") # TypeError: these types have no compatible ordering
+# print("2.__lt__(3) ==>>", (2).__lt__(3))  # True
+# print("2.__le__(3) ==>>", int(2).__le__(3)) # True
+# print("3.__gt__(3) ==>>", (3).__gt__(3)) # False
+# print("3.__ge__(3) ==>>", (3).__ge__(3)) # True``
+# print("a.__lt__(b) ==>>", "a".__lt__("b")) # True
+# print("[1, 2].__lt__([1, 3]) ==>>", [1, 2].__lt__([1, 3])) # True
+# print("None < 1 ==>>", None < 1) # TypeError: '<' not supported between instances of 
+# 'NoneType' and 'int'
+
+# 3. Combining conditions
+# if age >= 18 and has_id:
+#     print("Allowed")
+
+# if 13 <= age < 20:     # chained comparison
+# Python treats this like: 13 <= age and age < 20
+    # print("Teenager")
+
+# if x in (1, 2, 3):     # membership
+#     # print("Small number")
+
+
+# true ? print("yes") : print("no")  # SyntaxError: invalid syntax
+# Ternary operator (conditional expression)
+result = "yes" if True else "no"
+# print(result)  # Output: yes
+
+
+# if True:
+#     pass
+    # print("pass This is a placeholder for future code.")
+# else:
+    # print("This code will never run.")
+
+
+
+
+command = "stop"
+
+# match command:
+#     case "start":
+#         print("Starting")
+#     case "stop" | "quit":
+#         print("Stopping")
+#     case _:
+#         print("Unknown")   # _ is the default
+
+
+
+# point = (1, 3)
+# match point:
+#     case (0, 0): # (0, 0) maches to point (0, 0)
+#         print("Origin")
+#     case (n, 0): # (n, 0) matches any point on the x-axis
+#         print("On the x-axis at", n)
+#     case (j, k) if j == k: # (j, k) matches any point where j == k
+#         print("Diagonal")
+#     # case (x, y): # (x, y) matches any point
+#     #     print("Point at", x, y)
+#     case _: # _ matches anything
+#         print("Unknown point")
+
+user = {"name": "Alice", "age": 30, "city": "New York"}
+# match user:
+#     case {"name": name, "age": age}:
+#         print(f"User {name} is {age} years old.")
+#     case _:
+#         print("Unknown user")
+
+
+
+
+# 8. Other control flow tools
+
+# Loops are also part of control flow. These are a preview for later.
+
+
+for i in range(3):        # repeat a set number of times
+    print(i)
