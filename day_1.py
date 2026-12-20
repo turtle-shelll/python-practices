@@ -889,3 +889,350 @@ fruits = ["a", "b"] # with this example what I have learned is we need something
 # but we can use list, tuple, string, dictionary etc to iterate over the loop because they are iterable.
 # for i in range(len(fruits)):      # loop by index (enumerate is usually nicer)
 #     print(i, fruits[i])
+
+
+
+# ****************************************************************************************
+# ****************************************************************************************
+# ****************************************************************************************
+# ****************************************************************************************
+# ****************************************************************************************
+# ****************************************************************************************
+
+
+
+
+
+
+# 2. Core Data Structures (Intermediate)
+
+# Lists in Python
+# defination:- A list is an ordered, changeable (mutable) collection that can 
+# hold any mix of types, including duplicates and other lists.
+
+# examples of lists in python 
+nums = [10, 20, 30]
+mixed = [1, "a", 3.5, True, [1, 2], None]
+empty = []
+
+# Ways to create one
+list("abc")          # ['a', 'b', 'c']
+list(range(4))       # [0, 1, 2, 3]
+list((1, 2))         # [1, 2]
+[0] * 5              # [0, 0, 0, 0, 0]
+"a b c".split()      # ['a', 'b', 'c']
+
+# list is a built-in class, so type([]) gives <class 'list'>.
+
+# 1. Indexing
+a = [10, 20, 30, 40]
+a[0]     # 10   (first)
+a[2]     # 30
+a[-1]    # 40   (last)
+a[-2]    # 30
+# a[10]    # IndexError: list index out of range
+# Lists are mutable, so you can assign by index:
+a[1] = 99    # [10, 99, 30, 40]
+
+
+
+# 2. Slicing: list[start:stop:step]
+# The stop index is not included, and every part is optional.
+a = [0, 1, 2, 3, 4, 5]
+# print("a[1:4] ==>>", a[1:4])      # [1, 2, 3]
+# print("a[:3] ==>>", a[:3])       # [0, 1, 2]
+# print("a[3:] ==>>>", a[3:])       # [3, 4, 5]
+# print("a[::2] ==>>>", a[::2])      # [0, 2, 4]
+# print("a[::-1] ==>>", a[::-1])     # [5, 4, 3, 2, 1, 0]  (reversed copy)
+# print("a[-3:] ==>>", a[-3:])      # [3, 4, 5]
+# print("a[:] ==>>", a[:])        # shallow copy
+# print("a[10:20] ==>>", a[10:20])    # []  (slices never raise IndexError)
+
+# Slice assignment can replace, grow or shrink a list:
+
+a = [0, 1, 2, 3, 4]
+a[1:3] = ["x"]         # [0, 'x', 3, 4]
+# print("list a ==>>", a)
+
+a = [0, 1, 2, 3, 4]
+a[1:1] = [7, 8]        # insert without removing
+# print("list a ==>>", a) # [0, 7, 8, 1, 2, 3, 4]
+
+a = [0, 1, 2, 3, 4]
+a[::2] = [0, 0, 0]     # extended slices need the same length
+#  a[::2] = [0, 0, 0, 0, 0]     # extended slices need the same length
+#     ~^^^^^
+# ValueError: attempt to assign sequence of size 5 to extended slice of size 3
+# print("list a ==>>", a) # [0, 1, 0, 3, 0]
+
+a = [0, 1, 2, 3, 4]
+del a[1:3]             # delete a range
+# print("list a ==>>", a) # [0, 3, 4]
+
+
+
+
+# 3. All list methods
+# Method	             What it does	                                        Returns
+# append(x)	            Add one item at the end	                                None
+# extend(iterable)	    Add every item from an iterable	                        None
+# insert(i, x)	        Insert x before index i	                                None
+# remove(x)	            Remove the first matching value (ValueError if absent)	None
+# pop(i=-1)	            Remove and return the item at i (default: last)	        the item
+# clear()	            Remove everything	                                    None
+# index(x, start, end)  Index of the first match (ValueError if absent)	        int
+# count(x)	            How many times x appears	                            int
+# sort(key=None, 
+# reverse=False)	    Sort in place	                                        None
+# reverse()	            Reverse in place	                                    None
+# copy()	            Shallow copy	                                        new list
+
+
+
+a = [3, 1, 2]
+a.append(4)
+# print("a.append(4) ==>>",a)
+
+a.extend([5, 6]) # extend([1,2]) adds 1 and 2 separately
+# print("a.extend([5, 6]) ==>>", a)
+
+a.append([7,8]) # append([1,2]) adds the list as one item
+# print("a.append([7,8]) ==>>",a)
+
+a.insert(3, "first")
+# print("a.insert(0, 'first') ==>>>",a)
+
+popValue = a.pop()              # removes the last item
+# print("a.pop() ==>>",popValue)
+
+popValueAtIndex = a.pop(3)             # removes the item at index
+# print("a.pop(0) ==>>",popValueAtIndex)
+
+# a.remove(5)          # removes the value 5, removes the first value which match it
+# print("a.remove(2) ==>>>",a.remove(5))
+
+
+# append vs extend: append([1,2]) adds the list as one item, 
+# while extend([1,2]) adds 1 and 2 separately.
+
+# Sorting
+
+
+words = ["banana", "Apple", "cherry", "APple", "apple", "Cherry"]
+words.sort()                       # in place; uppercase sorts first
+# print("words.sort() ==>>>",words)
+words.sort(key=str.lower)          # ignore case
+# print("words.sort(key=str.lower) ==>>>",words)
+words.sort(key=len, reverse=True)  # by length, longest first
+# print("words.sort(key=len, reverse=True) ==>>>",words)
+new = sorted(words)                # returns a new list, original unchanged
+
+
+
+# A common mistake is a = a.sort(), which sets a to None. 
+# Sorting is stable (equal items keep their order), 
+# and sorting mixed types such as [1, "a"] raises a TypeError.
+
+
+
+# list.sort() has two optional parameters:
+# list.sort(*, key=None, reverse=False)
+# key: a function applied to each item to get the value used for sorting. 
+# It takes one item and should return a value Python can compare 
+# with the other returned values.
+
+
+words.sort(key=len)                  # sort by length
+words.sort(key=str.lower)            # sort case-insensitively
+words.sort(key=lambda word: word[-1]) # sort by last character
+
+# For multiple criteria, return a tuple:
+words.sort(key=lambda word: (len(word), word.lower()))
+
+# reverse: a Boolean; True sorts in descending order.
+words.sort(key=len, reverse=True)
+
+# You can’t pass other extra parameters to sort(). 
+# It sorts the list in place and returns None.
+
+# Your two calls are sequential: the second sorts by length descending. 
+# Because Python’s sort is stable, words with equal lengths keep their 
+# relative order from the first sort (str.lower).
+
+
+
+
+
+# 4. Operators and built-in functions
+
+
+# print("[1, 2] + [3]         ==>>", [1, 2] + [3])         # [1, 2, 3]   (new list)
+# print("[0] * 3              ==>>", [0] * 3)              # [0, 0, 0]
+# print("3 in [1, 2, 3]       ==>>", 3 in [1, 2, 3])       # True
+# print("[1, 2] == [1, 2]     ==>>", [1, 2] == [1, 2])     # True
+# print("[1, 2] < [1, 3]      ==>>", [1, 2] < [1, 3])      # True (compared item by item)
+
+
+a=[4,5,6,1,2,3,7,8,9]
+b=[5,6,7]
+c=[True, True, False]
+# print("len(a) ==>>", len(a))
+# print("min(a) ==>>", min(a))
+# print("max(a) ==>>", max(a))
+# print("sum(a) ==>>", sum(a))
+# print("sorted(a) ==>>", sorted(a))
+
+# z = reversed(a)
+# print("reversed(a) ==>>", z) # reversed gives an iterator
+# print("any(c) ==>>", any(c))
+# print("all(c) ==>>", all(c)) # any/all item truthy
+# print("list(enumerate(a)) ==>>", list(enumerate(a))) # [(0, ...), (1, ...)]
+# print("list(zip(a, b)) ==>>", list(zip(a, b))) # pairs items
+
+# del removes by position: 
+# del a[0]
+# del a[1:3] 
+# del a # to delete the whole name.
+
+
+
+# ********************************************************************************
+# ********************************************************************************
+# ********************************************************************************
+# ********************************************************************************
+# ********************************************************************************
+# ********************************************************************************
+# ********************************************************************************
+
+
+
+
+# 5. List comprehensions
+
+# This is a compact way to build a list.
+# [expression for item in iterable if condition]
+
+
+[x * x for x in range(5)]                   # [0, 1, 4, 9, 16]
+
+# Python gets each value from range(5), binds it to x, calculates x * x, 
+# and adds that result to the list. It does this once per value, 
+# not by storing all the x values first.
+
+# This comprehension:
+squares = [x * x for x in range(5)]
+
+# works roughly like this:
+squares = []
+for x in range(5):
+    squares.append(x * x)
+
+# The order can feel confusing because the result expression (x * x) 
+# appears before the for in the comprehension’s syntax. But it’s evaluated 
+# only after each x is assigned:
+# x = 0 → append 0 * 0
+# x = 1 → append 1 * 1
+# …and so on.
+
+# So squares becomes [0, 1, 4, 9, 16]. In Python 3, the x used by a comprehension doesn’t remain defined outside it.
+
+[x for x in range(10) if x % 2 == 0]        # [0, 2, 4, 6, 8]
+["even" if x % 2 == 0 else "odd" for x in range(3)]   # if/else goes BEFORE for
+[(x, y) for x in [1, 2] for y in "ab"]      # nested loops
+[n for row in [[1, 2], [3, 4]] for n in row]   # flatten: [1, 2, 3, 4]
+[[0] * 3 for _ in range(3)]                 # safe 3x3 grid
+# [s.strip() for s in lines]                  # clean up text
+
+
+# Related forms look the same:
+{x for x in "hello"}               # set comprehension
+# {k: v for k, v in pairs}           # dict comprehension
+(x * x for x in range(5))          # generator: lazy, no list is built
+# Don't cram complex logic into one line; a normal loop is clearer.
+
+
+
+# 6. Hidden features and gotchas Unpacking
+
+a, b, c = [1, 2, 3] # 1, 2, 3
+print("b ==>>", b) # 2
+first, *rest = [1, 2, 3, 4]      # rest = [2, 3, 4]
+first, *mid, last = [1, 2, 3, 4] # mid = [2, 3]
+a, b = b, a                      # swap
+print(*[1, 2, 3])                # same as print(1, 2, 3)
+
+
+# Copying is shallow. Two names can point to the same list:
+b = a              # same list, not a copy
+# b = a.copy()       # new list (also list(a) or a[:])
+
+# Nested items are still shared; for a fully independent copy use copy.deepcopy:
+
+import copy
+b = copy.deepcopy(a)
+
+
+# The grid trap
+grid = [[0] * 3] * 3       # WRONG: all three rows are the same list
+grid[0][0] = 1             # every row changes
+grid = [[0] * 3 for _ in range(3)]   # correct
+
+
+
+# Mutable default arguments
+
+def add(x, items=[]):      # WRONG: the same list is reused between calls
+    items.append(x)
+    return items
+
+def add(x, items=None):    # correct
+    items = items or []
+
+
+# Don't change a list while looping over it. Loop over a copy or build a new list:
+# for x in a[:]: 
+#   for x in a[:]:
+#              ~^^^
+# TypeError: 'int' object is not subscriptable
+#     if x < 0:
+#         a.remove(x)
+# or: a = [x for x in a if x >= 0]
+
+
+
+
+# Lists are not hashable, so they can't be dictionary keys or set members. 
+# Use a tuple instead.
+
+# Other useful tricksx``
+# a.sort(key=lambda p: p[1])         # sort pairs by second value
+# sorted(a, key=lambda p: (p[0], -p[1]))   # multi-level sort
+# dict(zip(keys, values))            # two lists to a dict
+# ", ".join(["a", "b"])              # list of strings to text
+# a.index(x) if x in a else -1       # safe index lookup
+
+
+
+# 7. Speed (why it matters)
+# Operation	                                Cost
+# a[i], append, pop() (end)	                Fast, constant time
+# insert(0, x), pop(0), remove, x in a	    Slow for big lists (linear time)
+
+# For many insertions or removals at the front, use collections.deque. 
+# For fast membership checks, use a set.
+
+
+
+# 8. Related classes
+# tuple: like a list but immutable.
+# collections.deque: fast adds and removes at both ends.
+# array.array: compact list of one numeric type.
+# collections.UserList or class MyList(list): build your own list-like class.
+# NumPy arrays: used for heavy number crunching (a separate library)..
+
+
+
+# Practice
+# Given nums = [5, 2, 8, 1, 9, 3], print the largest, the sorted list, and the list reversed.
+# Using a list comprehension, make a list of the squares of only the odd numbers from 1 to 10.
+# Remove all duplicates from [1, 2, 2, 3, 3, 3] while keeping the order. Hint: list(dict.fromkeys(...)).
