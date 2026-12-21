@@ -1,6 +1,7 @@
 # import this
 # from re import match
 from module_1.main import runCalculator
+import json
 # import module_1.main
 # import module_1.main as module1Calculator
 
@@ -1236,3 +1237,296 @@ def add(x, items=None):    # correct
 # Given nums = [5, 2, 8, 1, 9, 3], print the largest, the sorted list, and the list reversed.
 # Using a list comprehension, make a list of the squares of only the odd numbers from 1 to 10.
 # Remove all duplicates from [1, 2, 2, 3, 3, 3] while keeping the order. Hint: list(dict.fromkeys(...)).
+
+
+
+
+# Dictionaries in Python
+# A dictionary (dict) stores key-value pairs. You look up a value by its 
+# key instead of a position. Since Python 3.7 it also keeps insertion order.
+
+person = {"name": "Hardik", "age": 25, "skills": ["python", "sql"]}
+empty = {}
+
+
+# Ways to create one
+
+dict(name="Asha", age=30)               # keyword arguments
+dict([("a", 1), ("b", 2)])              # list of pairs
+dict(zip(["a", "b"], [1, 2]))           # two lists
+dict.fromkeys(["a", "b"], 0)            # {'a': 0, 'b': 0}
+# {k: v for k, v in pairs}                # comprehension
+
+
+
+
+# dict is a built-in class, so type({}) gives <class 'dict'>.
+
+p = {"name": "Hardik", "age": 25}
+
+p["name"]            # 'Hardik'
+# p["city"]            # KeyError
+#    p["city"]            # KeyError
+#     ~^^^^^^^^
+# KeyError: 'city'
+p.get("city")        # None, no error
+p.get("city", "NA")  # 'NA', a default value
+
+p["city"] = "Pune"   # add a new key
+p["age"] = 26        # change an existing one
+del p["city"]        # delete (KeyError if missing)
+"age" in p           # True (checks keys, not values)
+len(p)               # number of pairs
+
+
+k={}
+# 3. Looping: keys, values, items.
+for k in p: ...                  # keys (the default)
+for k in p.keys(): ...           # keys
+for v in p.values(): ...         # values
+for k, v in p.items(): ...       # both
+
+
+# These three return views, not lists. A view reflects later changes to the dict:
+k = p.keys()
+p["new"] = 1
+# print(k)            # now includes 'new'
+
+list(p.keys())      # make a real list when you need one
+
+
+
+# Views support set-like operations:
+a = {"x": 1, "y": 2}
+b = {"y": 3, "z": 4}
+a.keys() & b.keys()    # {'y'}  common keys
+a.keys() - b.keys()    # {'x'}
+
+
+
+
+# Views support set-like operations:
+a = {"x": 1, "y": 2}
+b = {"y": 3, "z": 4}
+a.keys() & b.keys()    # {'y'}  common keys
+a.keys() - b.keys()    # {'x'}
+
+
+
+
+
+# 4. All dictionary methods
+
+# Method	                            What it does	                        Returns
+# keys()	                            View of keys	                        view
+# values()  	                        View of values	                        view
+# items()	                            View of (key, value) pairs	            view
+# get(k, default=None)  	            Safe lookup	                            value or default
+# setdefault(k, default=None)	        Return the value; if the key is         value
+#                                       missing, add it with default	        
+# update(other)	                        Merge in another dict or pairs          None
+#                                       (overwrites matching keys)	    
+# pop(k, default)	                    Remove the key and return its value     value
+#                                       (KeyError if missing and no default)    	
+# popitem()	                            Remove and return the last inserted     tuple
+#                                       pair	    
+# clear()	                            Remove everything	                    None
+# copy()	                            Shallow copy	                        new dict
+# fromkeys(iterable, value=None)	    Class method: new dict from keys	    new dict
+
+
+
+
+
+
+d = {"a": 1}
+# print("d = {'a': 1}                     ==>>", d)
+d.update({"b": 2, "a": 10})     # {'a': 10, 'b': 2}
+# print("d.update({'b'': 2, 'a': 10})     ==>>", d)
+d.update(c=3)                   # keyword form
+# print("d.update(c=3)                    ==>>", d)
+# d.setdefault("d", 0)            # adds d: 0
+# print("d.setdefault('d', 0)             ==>>", d)
+# d.pop("a")                      # 10
+# print("d.pop('a')                       ==>>", d.pop("a"))
+d.pop("zzz", None)              # None, no error
+# print("d.pop('zzz', None)               ==>>", d.pop("zzz", None))
+
+# d.pop("zzz")                    # error
+# print("d.pop('zzz')               ==>>", d)
+#     d.pop("zzz")              # None, no error
+#     ^^^^^^^^^^^^
+# KeyError: 'zzz'
+
+# d.popitem()                     # ('d', 0), the last pair
+# print("d.popitem()                      ==>>", d.popitem())
+
+
+
+
+
+# 5. Operators and built-in functions
+
+
+# print('{"a": 1} | {"b"": 2}         ==>>', {'a': 1} | {'b': 2})       # {'a': 1, 'b': 2}  (Python 3.9+, new dict)
+# d |= {"c": 3}
+# print('d |= {"c": 3}                ==>>', d)             # in-place merge
+# # {**d1, **d2}              # older merge style (later values win)
+# print('{"a": 1} == {"a": 1}         ==>>', {"a": 1} == {"a": 1})      # True (order doesn't matter for ==)
+
+# print("len(d)                       ==>>", len(d))
+# print("sorted(d)                    ==>>", sorted(d))
+# print("d                            ==>>", d)
+# print("min(d)                       ==>>", min(d))
+# print("max(d)                       ==>>", max(d))
+# print("sum(d.values())              ==>>", sum(d.values()))
+# print("any(d)                       ==>>", any(d))
+# print("all(d)                       ==>>", all(d))
+# print("list(d)                      ==>>", list(d))                   # list of keys
+# print("dict(sorted(d.items()))      ==>>", dict(sorted(d.items())))   # sort by key
+
+
+# Sort by value:
+sorted(d.items(), key=lambda kv: kv[1], reverse=True)
+
+# **************************************************************************************
+# **************************************************************************************
+
+
+# 6. Nested dictionaries
+# A value can itself be a dict (or a list of dicts).
+
+
+users = {
+    "u1": {"name": "Asha", "address": {"city": "Pune", "pin": 411001}},
+    "u2": {"name": "Ravi", "address": {"city": "Mumbai", "pin": 400001}},
+}
+
+# print("users ==>>", json.dumps(users))
+
+
+u4ID = "u4"
+users[u4ID] = {'name': "Hardik", 'phone': 7498571890}
+user4 = users[u4ID]
+# print("user4  ==>>", user4)
+
+users["u1"]["address"]["city"]          # 'Pune'
+users["u1"]["phone"] = "12345"          # add inside
+users["u3"] = {"name": "Neha"}          # add a new inner dict
+
+# print("users ==>>", json.dumps(users))
+
+# for uid, info in users.items():
+#     print(uid, info["name"])
+
+
+# Safe deep lookup (a missing key raises an error otherwise):
+users.get("u9", {}).get("address", {}).get("city")   # None, no crash
+
+
+
+
+# Careful with copies: copy() is shallow, so nested dicts are still shared. 
+# For an independent copy use copy.deepcopy:
+
+
+
+# import copy
+# clone = copy.deepcopy(users)
+
+
+
+# Dictionaries of lists are common too:
+groups = {"a": [1, 2], "b": [3]}
+groups["a"].append(9)
+
+
+
+
+# 7. Dictionary comprehensions
+# print("{x: x * x for x in range(4)}             ==>>", {x: x * x for x in range(4)})                    # {0: 0, 1: 1, 2: 4, 3: 9}
+# print('{k: v for k, v in d.items() if v > 1}    ==>>', {k: v for k, v in d.items() if v > 1})           # filter
+# print('{v: k for k, v in d.items()}             ==>>', {v: k for k, v in d.items()})                    # swap keys and values
+# print('{w: len(w) for w in ["hi", "python"]}    ==>>', {w: len(w) for w in ["hi", "python"]})           # word lengths
+
+
+
+
+
+# 8. Hidden features and gotchas
+
+
+# Counting items
+counts = {}
+for ch in "hello":
+    counts[ch] = counts.get(ch, 0) + 1
+# {'h': 1, 'e': 1, 'l': 2, 'o': 1}
+
+
+# Grouping items
+groups = {}
+for w in ["apple", "avocado", "banana"]:
+    groups.setdefault(w[0], []).append(w)
+# {'a': ['apple', 'avocado'], 'b': ['banana']}
+
+
+
+
+# Don't change a dict's size while looping over it. This raises RuntimeError:
+for k in d:
+    del d[k]                  # error
+for k in list(d):             # loop over a copy of the keys
+    del d[k]                  # safe
+
+
+
+# Unpacking into function arguments
+def greet(name, age): ...
+greet(**{"name": "Asha", "age": 30})
+
+
+# Mutable default value trap with fromkeys
+d = dict.fromkeys(["a", "b"], [])   # both keys share ONE list
+d["a"].append(1)                    # changes both
+d = {k: [] for k in ["a", "b"]}     # correct
+
+
+
+
+
+# Dicts are very fast: lookup, add and delete by key are constant time on average, 
+# which makes key in d much faster than x in list.
+
+
+
+# Other tricks
+
+dict(zip(keys, values))                  # two lists to dict
+"name" in p and p["name"]                # check before access
+if (v := p.get("age")) is not None: ...  # check and use
+
+
+
+
+# 9. Related classes
+
+
+# Class                     Use
+# collections.defaultdict	Missing keys get a default automatically: defaultdict(list), defaultdict(int)
+# collections.Counter	    Counts items: Counter("hello"), .most_common(2)
+# collections.OrderedDict	Old-style ordered dict; has move_to_end() and order-sensitive ==
+# collections.ChainMap	    Looks up several dicts as one
+# collections.UserDict or
+# class MyDict(dict)	    Build your own dict-like class
+# types.MappingProxyType	Read-only view of a dict
+# json module	            json.dumps(d) turns a dict into text; json.loads(s) turns it back
+
+
+
+
+from collections import defaultdict, Counter
+
+dd = defaultdict(list)
+dd["a"].append(1)             # no KeyError
+
+Counter("banana")             # Counter({'a': 3, 'n': 2, 'b': 1})
