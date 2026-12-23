@@ -1473,8 +1473,9 @@ for w in ["apple", "avocado", "banana"]:
 
 
 # Don't change a dict's size while looping over it. This raises RuntimeError:
-for k in d:
-    del d[k]                  # error
+# for k in d:
+#     del d[k]                  # error
+
 for k in list(d):             # loop over a copy of the keys
     del d[k]                  # safe
 
@@ -1501,7 +1502,7 @@ d = {k: [] for k in ["a", "b"]}     # correct
 
 # Other tricks
 
-dict(zip(keys, values))                  # two lists to dict
+# dict(zip(keys, values))                # two lists to dict
 "name" in p and p["name"]                # check before access
 if (v := p.get("age")) is not None: ...  # check and use
 
@@ -1530,3 +1531,612 @@ dd = defaultdict(list)
 dd["a"].append(1)             # no KeyError
 
 Counter("banana")             # Counter({'a': 3, 'n': 2, 'b': 1})
+
+
+
+
+
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+# *************************************************************************************
+
+
+
+# Tuples in Python
+# A tuple is an ordered, immutable collection. It's like a list, 
+# but you can't change it after you create it.
+
+
+
+point = (10, 20)
+mixed = (1, "a", 3.5, [1, 2], None)
+empty = ()
+
+
+
+# Ways to create one
+t = (1, 2, 3)
+t = 1, 2, 3              # parentheses are optional; the comma makes the tuple
+t = tuple([1, 2, 3])     # from any iterable
+t = tuple("abc")         # ('a', 'b', 'c')
+t = tuple(range(3))      # (0, 1, 2)
+
+
+# One-item tuple: the trailing comma is required
+a = (5)      # int, just 5 in brackets
+b = (5,)     # tuple
+c = 5,       # tuple
+
+
+# tuple is a built-in class, so type((1,)) gives <class 'tuple'>.
+
+
+# 1. Immutability
+# You can't add, remove or replace items:
+# t = (1, 2, 3)
+# t[0] = 99        # TypeError
+# t.append(4)      # AttributeError: tuples have no append
+# del t[0]         # TypeError
+
+
+# Immutability applies to the tuple's slots, not to what's inside them. 
+# If an item is itself mutable, that item can change:
+
+t = (1, [2, 3])
+t[1].append(4)       # works: (1, [2, 3, 4])
+# t[1] = [9]           # TypeError: can't replace the slot
+
+
+
+
+# To "change" a tuple, build a new one:
+t = (1, 2, 3)
+t = t + (4,)         # (1, 2, 3, 4), a new object
+t = t[:1] + (99,) + t[2:]   # (1, 99, 3)
+
+
+
+# Why use tuples instead of lists?
+
+# They protect data from accidental changes.
+# They're hashable (if all items are), so they can be dictionary keys or set members. Lists can't.
+# They're slightly faster and use less memory.
+# They signal that the data is a fixed record, such as (x, y) or (name, age).
+
+
+
+
+# 2. Indexing and slicing
+# These work exactly like lists, but return tuples or items and never modify anything.
+t = (10, 20, 30, 40, 50)
+t[0]        # 10
+t[-1]       # 50
+t[1:4]      # (20, 30, 40)
+t[::-1]     # (50, 40, 30, 20, 10)
+t[:]        # the same tuple
+# t[10]       # IndexError
+
+
+
+
+# 3. All tuple methods
+# A tuple has only two methods:
+
+# Method	                    What it does
+# count(x)	                How many times x appears
+# index(x, start, end)	    Index of the first match (ValueError if absent)
+t = (1, 2, 2, 3)
+t.count(2)      # 2
+t.index(3)      # 3
+
+
+
+
+# 4. Operators and built-in functions
+(1, 2) + (3,)        # (1, 2, 3)
+(0,) * 3             # (0, 0, 0)
+2 in (1, 2, 3)       # True
+(1, 2) == (1, 2)     # True
+(1, 2) < (1, 3)      # True (compared item by item)
+# (1, "a") < (1, 2)    # TypeError: can't compare str with int
+
+
+t = (0, 1, 2, 2, 3)
+# print("tuple        ==>>", t)
+# print("len(t)       ==>>", len(t))  
+# print("min(t)       ==>>", min(t))  
+# print("max(t)       ==>>", max(t))  
+# print("sum(t)       ==>>", sum(t))
+# print("sorted(t)    ==>>", sorted(t))            # returns a LIST
+# print("reversed(t)  ==>>", reversed(t))          # iterator
+# print("list(t)      ==>>", list(t))              # convert to a list when you need changes
+# print("any(t)       ==>>", any(t))  
+# print("all(t)       ==>>", all(t))
+
+# sorted(t) returns a list, so wrap it for a tuple: tuple(sorted(t)).
+
+
+
+
+
+
+# 5. Tuple packing
+# Packing means putting several values into one tuple:
+
+person = "Asha", 30, "Pune"
+print(person)            # ('Asha', 30, 'Pune')
+
+
+
+
+
+# 6. Tuple unpacking
+# Unpacking means splitting a tuple into separate variables. The count must match:
+
+name, age, city = person
+a, b = 1, 2
+# x, y = (1, 2, 3)         # ValueError: too many values
+
+
+
+# Swap without a temp variable (it packs, then unpacks):
+a, b = b, a
+
+
+
+
+# Star unpacking (*) collects the leftovers into a list:
+first, *rest = (1, 2, 3, 4)       # rest = [2, 3, 4]
+*init, last = (1, 2, 3, 4)        # init = [1, 2, 3]
+first, *mid, last = (1, 2, 3, 4)  # mid = [2, 3]
+
+
+
+
+# Ignore values with _ (a convention, not a keyword):
+name, _, city = ("Asha", 30, "Pune")
+
+
+
+
+
+# Nested unpacking
+(a, b), c = (1, 2), 3
+print("a, b, c ==>>", a, b, c)
+
+name, (lat, lon) = ("Pune", (18.5, 73.8))
+
+
+
+
+# Unpacking in loops
+for k, v in {"a": 1, "b": 2}.items():
+    print(k, v)
+
+for i, ch in enumerate("ab"):
+    print(i, ch)
+
+for a, b in zip([1, 2], ["x", "y"]):
+    print(a, b)
+
+
+
+
+
+# Unpacking into functions and other collections
+def add(x, y): return x + y
+args = (3, 4)
+add(*args)                   # 7
+merged = (*(1, 2), *[3, 4])  # (1, 2, 3, 4)
+
+
+
+
+
+
+# 7. Returning several values
+# A function that "returns multiple values" really returns one tuple:
+def min_max(nums):
+    return min(nums), max(nums)
+
+lo, hi = min_max([4, 1, 9])    # 1, 9
+result = min_max([4, 1, 9])    # (1, 9)
+
+
+
+
+
+
+
+
+# 8. Hidden features and gotchas
+# Tuples as dictionary keys
+grid = {(0, 0): "start", (1, 2): "wall"}
+grid[(1, 2)]                   # 'wall'
+
+
+
+
+
+# A tuple is hashable only if all its items are:
+hash((1, 2))        # works
+# hash((1, [2]))      # TypeError: unhashable type: 'list'
+
+
+
+
+# The += trap with a list inside
+t = (1, [2])
+# t[1] += [3]         # TypeError, but the list still changed!
+print(t)            # (1, [2, 3])
+
+
+
+
+# No tuple comprehension. Parentheses create a generator instead:
+tuple(x * x for x in range(4))    # (0, 1, 4, 9)
+
+
+
+
+# Tuples are compared with ==, not by position in memory. Don't rely on is for tuples.
+# Variable-length arguments are tuples:
+def show(*args):
+    print(type(args), args)
+
+show(1, 2, 3)      # <class 'tuple'> (1, 2, 3)
+
+
+
+
+
+
+# match works nicely with tuples (Python 3.10+):
+match point:
+    case (0, 0): print("origin")
+    case (x, 0): print("on x-axis", x)
+
+
+
+
+# Tuples vs lists
+
+# 	                                Tuple                   	List
+# Changeable	                    No          	            Yes
+# Brackets	                        ()             	            []
+# Methods	                        2           	            11
+# Dict key / set member	            Yes (if items hashable)	    No
+# Speed and memory	                Slightly better	            Slightly worse
+
+
+
+
+
+# 9. Related classes
+# collections.namedtuple: a tuple whose items also have names.
+
+
+from collections import namedtuple
+
+Point = namedtuple("Point", ["x", "y"])
+p = Point(3, 4)
+p.x, p[1]            # 3, 4
+x, y = p             # unpacking still works
+p._asdict()          # {'x': 3, 'y': 4}
+p._replace(x=10)     # Point(x=10, y=4), a new tuple
+
+
+# typing.NamedTuple: the same idea with type hints.
+from typing import NamedTuple
+
+class Employee(NamedTuple):
+    name: str
+    age: int = 0
+
+e = Employee("Asha", 30)
+print("e:Employee ==>>", e)
+# dataclass(frozen=True) is another option for immutable records with more features.
+# Subclassing: class MyTuple(tuple) creates your own tuple type.
+
+
+# Practice
+# - Given t = (5, 3, 8, 3, 1), print how many times 3 appears, 
+#   its first index, and the tuple in reverse.
+# - Swap a = 1 and b = 2 in one line, then unpack (1, 2, 3, 4, 5) into first, 
+#   middle (a list) and last.
+# - Write a function that takes a list of numbers and returns its smallest, 
+#   largest and average as one tuple, then unpack the result.
+
+
+
+
+
+
+
+
+
+
+# Sets in Python
+
+# A set (set) is an unordered collection of unique items. 
+# It's changeable (you can add and remove items), 
+# but every item must be hashable (immutable).
+
+s = {1, 2, 3}
+s = {1, 2, 2, 3, 3}      # {1, 2, 3}  duplicates vanish
+
+
+
+
+
+# Ways to create one
+set([1, 2, 2])           # {1, 2}
+set("hello")             # {'h', 'e', 'l', 'o'}  (order varies)
+set(range(3))            # {0, 1, 2}
+{x % 3 for x in range(10)}   # set comprehension: {0, 1, 2}
+
+
+# An empty set must be set(). {} makes an empty dict:
+type({})       # <class 'dict'>
+type(set())    # <class 'set'>
+# set is a built-in class, so type({1}) gives <class 'set'>.
+
+
+
+
+# 1. Uniqueness and what a set can hold
+# {[1, 2]}          # TypeError: unhashable type: 'list'
+{(1, 2)}          # OK: a tuple is hashable
+# {{1, 2}}          # TypeError: a set is not hashable
+{frozenset({1})}  # OK
+# - Items must be hashable: numbers, strings, tuples of hashables, frozenset, None, bool.
+# - 1, 1.0 and True count as the same item: {1, 1.0, True} gives {1}.
+# - There is no order, no indexing and no slicing: s[0] raises a TypeError.
+# - The order you see when printing can differ between runs, especially for strings.
+
+
+
+
+# Remove duplicates from a list
+nums = [3, 1, 3, 2, 1]
+list(set(nums))                  # duplicates gone, order NOT guaranteed
+list(dict.fromkeys(nums))        # duplicates gone, order kept: [3, 1, 2]
+
+
+
+# 2. Adding and removing
+s = {1, 2}
+s.add(3)            # {1, 2, 3}
+s.add(3)            # nothing happens
+s.update([4, 5])    # add many: {1, 2, 3, 4, 5}
+s.remove(5)         # KeyError if missing
+s.discard(99)       # no error if missing
+s.pop()             # removes and returns an ARBITRARY item
+s.clear()           # empty set
+
+
+
+
+
+
+
+# 3. Set operations
+# Examples use a = {1, 2, 3, 4} and b = {3, 4, 5}.
+
+# Operation	                Operator	 Method	                    Result
+# Union (all items)	        a | b        a.union(b)	                {1, 2, 3, 4, 5}
+# Intersection (common)	    a & b	     a.intersection(b)	        {3, 4}
+# Difference (in a, not b)	a - b        a.difference(b)	        {1, 2}
+# Symmetric difference   	a ^ b	     a.symmetric_difference(b)	{1, 2, 5}
+# (in one, not both)
+
+
+
+
+
+# Operator vs method: operators need both sides to be sets, but methods accept any iterable:
+# a | [9]             # TypeError
+a.union([9])          # {1, 2, 3, 4, 9}
+a.intersection("12")  # works with any iterable
+
+
+
+
+# Several sets at once
+a.union(b, c)
+a.intersection(b, c)
+a | b | c
+
+
+
+
+
+# 4. Comparison and relationship checks
+
+# Check         	    Operator	Method
+# Subset	            a <= b  	a.issubset(b)
+# Proper subset  	    a < b	
+# Superset	            a >= b  	a.issuperset(b)
+# Proper superset	    a > b	
+# No common items		            a.isdisjoint(b)
+# Same items	        a == b	
+
+
+
+{1, 2} <= {1, 2, 3}        # True
+{1, 2}.isdisjoint({3, 4})  # True
+{1, 2} == {2, 1}           # True (order doesn't matter)
+
+
+
+
+
+
+
+# 5. In-place versions
+# The normal operations return a new set. These change the original:
+
+# Method	                        Operator        	Meaning
+# update	                        a |= b  	        Union in place
+# intersection_update	            a &= b          	Keep only common items
+# difference_update	                a -= b          	Remove items found in b
+# symmetric_difference_update	    a ^= b            	Keep items in only one
+
+
+
+a = {1, 2, 3}
+a -= {2}        # {1, 3}
+
+
+
+
+# 6. All set methods at a glance
+# Method	                                                                Returns
+# add(x), update(*its)                      	                            None
+# remove(x), discard(x), clear()	                                        None
+# pop()	                                                                    an arbitrary item
+# copy()	                                                                shallow copy
+# union, intersection, difference, symmetric_difference     	            new set
+# intersection_update, difference_update, symmetric_difference_update 	    None
+# issubset, issuperset, isdisjoint	                                        True or False
+
+
+
+
+
+# 7. Built-in functions and loops
+len(s)
+min(s)
+max(s)
+sum(s)
+sorted(s)         # returns a LIST, sorted
+3 in s            # very fast membership check
+any(s)
+all(s)
+for item in s:    # order is not guaranteed
+    print(item)
+
+
+
+
+
+
+
+# 8. Real-world uses
+
+# Remove duplicates
+unique = set(items)
+
+# Fast membership test (much faster than a list on big data)
+banned = {"spam", "scam"}
+if word in banned: ...
+
+# Common items between two lists
+set(list1) & set(list2)
+
+# Items in one list but not the other
+set(list1) - set(list2)
+
+# Find duplicates in a list
+seen, dupes = set(), set()
+for x in items:
+    if x in seen:
+        dupes.add(x)
+    seen.add(x)
+
+# Compare two lists ignoring order and repeats
+set(a) == set(b)
+
+
+
+
+
+
+
+
+# 9. Hidden features and gotchas
+# Speed: in, add and remove take constant time on average, 
+# compared with linear time for lists.
+
+# Don't change a set while looping over it. This raises RuntimeError:
+
+for x in s:
+    s.remove(x)        # error
+for x in list(s):      # loop over a copy
+    s.remove(x)
+
+# pop() is arbitrary, not "the first" or "the last".
+
+
+
+
+
+
+
+# Sets of sets need frozenset:
+groups = {frozenset({1, 2}), frozenset({3})}
+
+
+# Dictionary views behave like sets:
+{"a": 1, "b": 2}.keys() & {"a", "z"}    # {'a'}
+# Copying is shallow. b = a makes two names for one set; use b = a.copy() or set(a).
+
+
+
+
+# Unpacking and combining
+{*a, *b}               # same as a | b
+first, *rest = {1, 2}  # works, but order is arbitrary
+
+
+
+
+
+# 10. Related classes
+# frozenset: an immutable set. It has all the read-only methods 
+# (union, intersection, issubset, and so on) but no add or remove. 
+# It's hashable, so it can be a dictionary key or a member of another set.
+
+f = frozenset([1, 2, 3])
+# f.add(4)                 # AttributeError
+{f: "value"}             # OK as a dict key
+
+
+# Others
+# collections.abc.Set and MutableSet: base classes for building your own set-like types.
+# collections.Counter: acts like a "multiset" that counts duplicates and supports +, -, &, |.
+# class MySet(set): subclass set to extend it.
+
+
+
+
+
+
+
+# Sets vs lists vs tuples vs dicts
+# 	                        List    	Tuple   	Set     	Dict
+# Ordered	                Yes     	Yes     	No      	Yes (by insertion)
+# Changeable	            Yes        	No      	Yes     	Yes
+# Duplicates	            Yes     	Yes     	No      	Keys: No
+# Indexing	                Yes     	Yes        	No      	By key
+
+
+
+
+
+
+
+# Practice
+# - Given a = [1, 2, 3, 4, 4] and b = [3, 4, 5, 6], print the common items, 
+#   the items only in a, and all unique items from both.
+# - Write a function that returns True if a list has any duplicate 
+#   (hint: compare len(list) with len(set(list))).
+# - Given "python" and "typhoon", print the letters they share and the letters 
+#   that appear in only one of them.
